@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b14">
+  <meta name="description" content="ATLAS Launcher — новый способ запускать Minecraft Java Edition.">
+  <title>ATLAS — Minecraft Launcher</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    :root{--bg:#060a12;--panel:#0b1422;--panel2:#0e1b2d;--line:rgba(143,183,230,.14);--blue:#278cff;--cyan:#64c8ff;--white:#f5f8ff;--muted:#91a2ba}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 75% 12%,rgba(27,112,220,.19),transparent 36%),radial-gradient(ellipse at 10% 55%,rgba(22,91,173,.12),transparent 32%),linear-gradient(180deg,#070c16,#050810 70%)}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:3px;font-size:19px}
+    .logo{width:39px;height:39px;border:1px solid rgba(89,169,255,.55);border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#218cff,#0b3670);box-shadow:0 0 28px #1675db55;font-size:19px;font-weight:900}
+    .navlinks{display:flex;gap:32px;color:#aab8ca;font-size:13px;font-weight:600}.navlinks a:hover{color:white}
+    .nav-download{padding:12px 19px;border:1px solid #278cff88;border-radius:9px;background:#1476df20;font-size:12px;font-weight:800;letter-spacing:1px}
+    .hero{min-height:650px;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:30px;padding:70px 0 80px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:#8dc7ff;font-size:11px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase}
+    .dot{width:7px;height:7px;background:#45b4ff;border-radius:50%;box-shadow:0 0 12px #45b4ff}
+    h1{font-size:clamp(54px,8vw,91px);line-height:.94;letter-spacing:-6px;margin:22px 0 22px;font-weight:900}
+    h1 span{display:block;color:transparent;background:linear-gradient(100deg,#fff 8%,#91caff 52%,#278cff 95%);background-clip:text}
+    .lead{max-width:510px;color:#9eafc5;line-height:1.8;font-size:15px}
+    .actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:31px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 23px;border-radius:10px;font-size:12px;font-weight:900;letter-spacing:1.2px;transition:.25s;cursor:pointer}
+    .btn-primary{background:linear-gradient(110deg,#1685ff,#0757bd);box-shadow:0 10px 35px #0875e944;color:white;border:1px solid #69b4ff55}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 42px #0875e977}
+    .btn-ghost{border:1px solid var(--line);background:#ffffff06;color:#dce9fa}.btn-ghost:hover{background:#ffffff10;transform:translateY(-3px)}
+    .micro{margin-top:19px;color:#657890;font-size:11px}
+    .visual{height:440px;position:relative;display:grid;place-items:center}
+    .glow{position:absolute;width:340px;height:340px;background:#087cff30;filter:blur(75px);border-radius:50%}
+    .orbit{position:absolute;width:390px;height:390px;border:1px solid #398de52c;border-radius:50%;transform:rotate(-25deg) scaleY(.42)}
+    .orbit:after{content:"";position:absolute;top:15%;left:10%;width:9px;height:9px;border-radius:50%;background:#7ac8ff;box-shadow:0 0 20px #5db8ff}
+    .mock{position:relative;width:min(470px,100%);background:linear-gradient(145deg,#101f33,#091321);border:1px solid #4d86c54a;border-radius:17px;padding:13px;box-shadow:0 35px 100px #000b,0 0 55px #1678d52b;transform:perspective(1000px) rotateY(-8deg) rotateX(3deg);animation:float 6s ease-in-out infinite}
+    .mock-top{height:30px;display:flex;align-items:center;gap:6px;padding:0 5px 10px;color:#8296b0;font-size:9px;letter-spacing:1.5px}
+    .mock-top i{width:6px;height:6px;background:#347fc5;border-radius:50%}
+    .mock-screen{border-radius:10px;overflow:hidden;background:linear-gradient(130deg,#102c4c,#0b1728 65%);min-height:250px;padding:23px;position:relative}
+    .mock-screen:after{content:"";position:absolute;right:-20px;top:-40px;width:210px;height:210px;border:1px solid #54a9ff30;transform:rotate(35deg);box-shadow:0 0 0 25px #54a9ff08,0 0 0 50px #54a9ff05}
+    .mock-tag{font-size:9px;color:#7dbfff;letter-spacing:2px;font-weight:800}.mock-title{font-size:30px;font-weight:900;letter-spacing:-1px;margin:13px 0 5px}.mock-sub{font-size:10px;color:#8ea7c4}
+    .mock-play{margin-top:35px;width:100%;padding:13px;border:0;border-radius:7px;background:linear-gradient(90deg,#168cff,#0756b8);color:white;font-weight:900;letter-spacing:2px}
+    .mock-bottom{display:flex;justify-content:space-between;color:#8095af;font-size:9px;margin-top:14px}
+    @keyframes float{0%,100%{transform:perspective(1000px) rotateY(-8deg) rotateX(3deg) translateY(0)}50%{transform:perspective(1000px) rotateY(-8deg) rotateX(3deg) translateY(-12px)}}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:13px;background:#0b14228c;margin-top:-5px}
+    .stat{padding:23px 28px;border-right:1px solid var(--line)}.stat:last-child{border:0}.stat strong{font-size:20px;display:block}.stat span{font-size:10px;color:#8194ad;letter-spacing:1.2px;text-transform:uppercase;margin-top:7px;display:block}
+    section{padding:105px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 48px}.kicker{color:#61b6ff;font-size:10px;letter-spacing:2.5px;font-weight:900}.section-head h2{font-size:clamp(32px,5vw,48px);letter-spacing:-2px;margin:14px 0}.section-head p{color:var(--muted);font-size:14px;line-height:1.8}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{padding:27px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#0d1929,#09111d);transition:.25s}.feature:hover{transform:translateY(-5px);border-color:#278cff70;box-shadow:0 18px 45px #0005}
+    .feature-icon{width:43px;height:43px;border-radius:11px;display:grid;place-items:center;background:#147ce326;border:1px solid #278cff44;color:#83c5ff;font-size:19px}.feature h3{font-size:16px;margin:21px 0 9px}.feature p{font-size:12px;color:#8fa1b8;line-height:1.8;margin:0}
+    .download-panel{border:1px solid #318ce855;border-radius:18px;padding:55px 25px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#1677d52b,transparent 65%),linear-gradient(145deg,#0d1b2d,#08111d);position:relative;overflow:hidden}
+    .download-panel h2{font-size:clamp(32px,5vw,49px);letter-spacing:-2px;margin:12px 0}.download-panel p{color:#93a6bf;font-size:13px;line-height:1.8;margin:0 auto 25px;max-width:530px}
+    footer{border-top:1px solid var(--line);padding:26px 0;color:#6f829b;font-size:11px}.foot{display:flex;justify-content:space-between;gap:15px;align-items:center}.foot b{color:#dceaff;letter-spacing:2px}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;padding:70px 0 55px}.visual{height:390px}.features{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:580px){.wrap{width:min(100% - 30px,1160px)}.nav{height:70px}.navlinks{display:none}.nav-download{padding:10px 12px;font-size:10px}.hero{padding-top:55px;gap:5px}h1{letter-spacing:-4px}.visual{height:330px}.mock{transform:none;animation:none}.mock-screen{min-height:215px}.orbit{width:300px;height:300px}.stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line);padding:17px 22px}.stat:last-child{border:0}section{padding:75px 0}.features{grid-template-columns:1fr}.foot{flex-direction:column;text-align:center}}
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="#"><span class="logo">A</span><span>ATLAS</span></a>
+    <nav class="navlinks"><a href="#features">Возможности</a><a href="#about">О проекте</a><a href="#download">Скачать</a></nav>
+    <a class="nav-download" href="#download">DOWNLOAD ↗</a>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="about">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> MINECRAFT JAVA LAUNCHER</div>
+        <h1>PLAY<br><span>WITHOUT</span> LIMITS.</h1>
+        <p class="lead">ATLAS — твой игровой центр для Minecraft Java Edition. Удобный запуск, управление игровыми профилями и всё необходимое в одном месте.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="ATLAS-Launcher-Setup.exe" download>↓ &nbsp; СКАЧАТЬ ATLAS</a>
+          <a class="btn btn-ghost" href="#features">УЗНАТЬ БОЛЬШЕ ↘</a>
+        </div>
+        <div class="micro">WINDOWS 10 / 11 &nbsp; • &nbsp; MINECRAFT JAVA EDITION</div>
+      </div>
+      <div class="visual">
+        <div class="glow"></div><div class="orbit"></div>
+        <div class="mock">
+          <div class="mock-top"><i></i><i></i><i></i><span style="margin-left:auto">ATLAS LAUNCHER</span></div>
+          <div class="mock-screen">
+            <div class="mock-tag">YOUR GAME. YOUR RULES.</div>
+            <div class="mock-title">WELCOME<br>BACK.</div>
+            <div class="mock-sub">Your next adventure starts here.</div>
+            <button class="mock-play" type="button">LAUNCH GAME</button>
+            <div class="mock-bottom"><span>PROFILE: DEFAULT</span><span>READY TO PLAY ●</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap stats">
+      <div class="stat"><strong>ONE PLACE</strong><span>Все настройки рядом</span></div>
+      <div class="stat"><strong>YOUR SETUP</strong><span>Твои игровые профили</span></div>
+      <div class="stat"><strong>ATLAS DESIGN</strong><span>Чистый игровой интерфейс</span></div>
+    </div>
+
+    <section class="wrap" id="features">
+      <div class="section-head"><div class="kicker">BUILT FOR YOUR GAME</div><h2>БОЛЬШЕ КОНТРОЛЯ.<br>МЕНЬШЕ ЛИШНЕГО.</h2><p>Всё важное для Minecraft — в одном аккуратном и понятном интерфейсе.</p></div>
+      <div class="features">
+        <article class="feature"><div class="feature-icon">◈</div><h3>Игровые профили</h3><p>Разделяй настройки и игровые конфигурации, чтобы держать свои сборки в порядке.</p></article>
+        <article class="feature"><div class="feature-icon">▦</div><h3>Управление модами</h3><p>Добавляй и организуй файлы модов прямо из лаунчера. Совместимость зависит от версии и загрузчика.</p></article>
+        <article class="feature"><div class="feature-icon">▧</div><h3>Ресурс-паки</h3><p>Храни ресурс-паки в отдельном разделе и быстро открывай нужную папку.</p></article>
+        <article class="feature"><div class="feature-icon">⚙</div><h3>Настройки запуска</h3><p>Настраивай параметры игрового запуска в одном месте.</p></article>
+        <article class="feature"><div class="feature-icon">✦</div><h3>Чистый интерфейс</h3><p>Тёмная основа, холодные синие акценты и минимум визуального шума.</p></article>
+        <article class="feature"><div class="feature-icon">↗</div><h3>Проект развивается</h3><p>ATLAS продолжает развиваться. Новые функции будут появляться по мере разработки.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap" id="download">
+      <div class="download-panel">
+        <div class="kicker">ENTER THE ATLAS</div>
+        <h2>ГОТОВ К НОВОМУ МИРУ?</h2>
+        <p>Скачай ATLAS Launcher и подготовься к следующему приключению в Minecraft Java Edition.</p>
+        <a class="btn btn-primary" href="ATLAS-Launcher-Setup.exe" download>↓ &nbsp; DOWNLOAD FOR WINDOWS</a>
+        <div class="micro">КНОПКА СКАЧИВАНИЯ ЗАРАБОТАЕТ, КОГДА EXE-ФАЙЛ БУДЕТ РАЗМЕЩЁН РЯДОМ С САЙТОМ.</div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><span><b>ATLAS</b> &nbsp; © 2026 ATLAS Launcher</span><span>Неофициальный сторонний лаунчер. Minecraft принадлежит Mojang Studios.</span></div></footer>
+</body>
+</html>
